@@ -6,3 +6,21 @@
         <button style="padding: 12px; background: #00ff88; color: #1a1a1a; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">Subscribe Now</button>
     </div>
 </div>
+<p id="message" style="margin-top: 10px; font-size: 14px; min-height: 1.2em;"></p>
+
+<script>
+    document.querySelector('button').addEventListener('click', function(e) {
+        e.preventDefault();
+        const email = document.querySelector('input').value;
+        const msg = document.getElementById('message');
+        
+        if (email.includes('@') && email.includes('.')) {
+            msg.textContent = "Thank you for subscribing!";
+            msg.style.color = "#00ff88";
+            document.querySelector('input').value = ""; // مسح الخانة
+        } else {
+            msg.textContent = "Please enter a valid email address.";
+            msg.style.color = "red";
+        }
+    });
+</script>
